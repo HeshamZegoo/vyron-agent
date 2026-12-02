@@ -32,7 +32,7 @@ rem
 rem If this folder has no .git yet because it arrived as a zip, an agent
 rem can wire it up once, keeping your config files:
 rem   git init -b main
-rem   git remote add origin https://github.com/jaredrhod/vyron-agent
+rem   git remote add origin https://github.com/HeshamZegoo/vyron-agent
 rem   git fetch origin
 rem   git reset --hard origin/main
 
