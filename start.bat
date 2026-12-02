@@ -1,5 +1,7 @@
 @echo off
-rem fullstack-agent: give your AI a full stack — memory, voice, face, hands.
+rem VYRON: your AI stack — memory, voice, face, and optional hands.
+rem Copyright (C) 2026 VYRON. Developed by HeshamZegoo.
+rem Original upstream copyright notices are retained below where required.
 rem Copyright (C) 2026 Jared Rhodenizer
 rem
 rem This program is free software: you can redistribute it and/or modify
