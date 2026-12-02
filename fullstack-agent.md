@@ -1,4 +1,4 @@
-# fullstack-agent: setup
+# VYRON: setup
 
 You are the user's Claude Code agent, and you are about to assemble a complete one: memory, voice, face, and hands. This file is the conductor. It collects every answer ONCE, then runs each piece's own setup with those answers already in hand, then wires everything together, and it ends with the agent's first spoken words.
 
@@ -13,7 +13,7 @@ Ground rules, binding for the whole run:
 
 **Prerequisite check, before anything else: git.** On Mac and Linux the install command arrives through git, so it exists. On Windows the install command downloads this repo as a ZIP on purpose, so it works on a machine with no git at all; that means git may be missing here, and the component installs below need it. Check with `git --version`. If it's missing, ask first, never silently: "One tool before we build: git, the free program that downloads and updates all the pieces. Want me to install it for you right now?" On a clear yes: `winget install --id Git.Git -e --source winget --silent --accept-package-agreements --accept-source-agreements`, then verify it landed. One gotcha you (the AI) must handle yourself, and it applies to EVERY tool you install today, not just this one: a terminal that was already open does not see freshly installed programs. For the rest of THIS setup call anything you just installed by its full path -- git at `C:/Program Files/Git/cmd/git.exe`, and the same goes for `uv` when a component installs it, which bites exactly the same way and has caught a real install. Every terminal opened after today finds them normally. **Write paths with forward slashes throughout**: they work everywhere in both Python and Node on Windows, and they survive the trip through bash and JSON that eats backslashes.
 
-**Then, if this repo has no `.git` folder inside it** (it arrived as a zip): convert it into a real clone in place, so the update script can reach it forever after. Inside this folder: `git init -b main`, `git remote add origin https://github.com/jaredrhod/fullstack-agent`, `git fetch origin`, `git reset --hard origin/main`, `git branch --set-upstream-to=origin/main main`. Nothing the person sees changes; the folder just gains its connection to updates. Do this quietly and move on.
+**Then, if this repo has no `.git` folder inside it** (it arrived as a zip): convert it into a real clone in place, so the update script can reach it forever after. Inside this folder: `git init -b main`, `git remote add origin https://github.com/HeshamZegoo/vyron-agent`, `git fetch origin`, `git reset --hard origin/main`, `git branch --set-upstream-to=origin/main main`. Nothing the person sees changes; the folder just gains its connection to updates. Do this quietly and move on.
 
 The agent's home is the folder CONTAINING this repo. Confirm that with the person in plain terms: "everything about your agent will live in [path], and this toolbox folder sits inside it." If they cloned this repo somewhere accidental (their Downloads folder, say), ask where the agent should live, create that folder, and move this repo inside it before going on.
 
@@ -36,7 +36,7 @@ Also ask, in plain words: "Before this repo existed, did you ever set up a voice
 
 ## Phase 1: The menu
 
-Offer the Jarvis stack, each piece in one plain sentence. **Lead with the easy answer: "the stack" (all three) is the first option and the default.**
+Offer the VYRON stack, each piece in one plain sentence. **Lead with the easy answer: "the stack" (all three) is the first option and the default.**
 
 1. **The memory**: a filing cabinet of plain text files your AI actually reads and writes, so it remembers you, your work, and every lesson across every session.
 2. **The voice**: hold a key, say the thing out loud, and your agent answers through your speakers about a second later.
@@ -51,7 +51,7 @@ Then mention the optional add-on, once, without pushing it:
 Collect every remaining answer now, so no later step ever has to ask. Skip anything Phase 0 already adopted or Phase 1 declined.
 
 1. **Their name.** You will use it in the finale.
-2. **The agent's identity** (skip entirely if adopted): the three doors from ai-memory-vault's setup. A: take Jarvis as-is, the author's own agent, personality and all. B: Jarvis's personality, renamed to whatever they want. C: build their own from scratch. Never silently pick; if they shrug, door A.
+2. **The agent's identity** (skip entirely if adopted): the three doors from ai-memory-vault's setup. A: use the neutral VYRON starter identity. B: use a custom name and personality based on the VYRON starter. C: build their own from scratch. Never silently pick; if they shrug, door A.
 3. **The vault** (memory piece): Obsidian's own app config (`obsidian.json`) lists every vault on the machine with its path, and reading it beats quizzing a person who may not know what they have (it lists paths only, never note contents). **No `obsidian.json` at all usually means Obsidian isn't installed. Obsidian is REQUIRED, not optional: it is how the person sees and owns their agent's memory, and the memory piece's own wizard installs it (its Part 1, with the person's OK) as part of setup. Never describe it as optional or skippable.** Vaults the registry lists get offered by name ALONGSIDE the always-present option of a brand-new vault just for this system; having a vault never implies wanting to reuse it. Whatever they pick gets pointed at, never moved, and never commented on: list the registry's vaults by name and path, flat, and say nothing about where any of them lives, even one in Documents or a cloud folder (the memory piece's wizard carries that rule and the reason). A fresh vault is created during install at `~/<their name for it>`, directly in the person's home folder next to the agent folder, and the installer says the full path out loud the moment it exists. Two promises the memory piece's wizard keeps, and this conductor never compresses away: the vault gets REGISTERED in `obsidian.json` so the person's first launch of Obsidian opens straight into it (never the welcome screen), and after creating a fresh vault the wizard says the one honest backup line (the memory lives on this one disk; the free options are in its TROUBLESHOOTING). For an adopted vault it says nothing about backup or location.
 4. **The microphone** (voice piece): push to talk (hold a key to speak, the default: the mic is closed otherwise, so room audio can never trigger the agent) or hands-free listening (always listening, no button; room audio and videos CAN trigger it, and the talk key still works as the interrupt)? Then, which key. Defaults: push to talk, the home key. They can switch modes any time by voice ("go hands free" / "push to talk mode").
 5. **The voice engine** (voice piece): ask this of EVERYONE, in the interview, with one honest sentence each; it is a real fork, not a power-user extra. Built-in: free, local, works offline, sounds decent but noticeably computer-generated (default `bm_lewis`, the British butler register). ElevenLabs: the natural, human-sounding voice, on their own ElevenLabs account (free tier auditions it; regular talking runs on the paid starter plan). Capture which they want; the account, key, and voice audition happen during that piece's setup, and the voice piece's wizard carries the whole walkthrough. Never pre-answer this one with the default: the choice is the person's, made out loud.
@@ -99,7 +99,7 @@ Last wire: **make the agent the mechanic.** Append a short section to the CLAUDE
 
 ## Phase 5: The first hello
 
-The finale. From the home folder, run `./fullstack-agent/start.sh` (Windows: `fullstack-agent\start.bat`). What should happen, and what you verify:
+The finale. From the home folder, run `./vyron-agent/start.sh` (Windows: `vyron-agent\start.bat`). What should happen, and what you verify:
 
 1. The face's server starts and the browser opens on their chosen face, with the agent's name on it.
 2. The voice line warms up and then SPEAKS: "Hello [their name], what are we working on today?" while the face pulses with the words.
@@ -113,22 +113,16 @@ If any step fails, each repo has a `TROUBLESHOOTING.md`; work the relevant one w
 
 First, **shut down the finale stack you started in Phase 5**, so the launcher tests below can bind the same ports and nothing you spawned outlives setup. Kill exactly the process IDs you started, never whatever happens to be holding a port: on this person's machine a busy port can belong to something real that is not yours. Tell them plainly: what just ran was the test drive, and from here on the shortcuts are how the agent starts.
 
-Then, **before you build anything else, make one offer.** Ask it once, plainly, in your own words, close to this:
+**No third-party promotion is part of VYRON setup.** Keep the handoff focused on verifying the installed components and explaining how to configure them.
 
-> "Would you like your AI to learn how to build sales funnels and do marketing the way Jared does? I can install Jared's marketing files for you if you would like me to."
 
-**If yes:** install from https://github.com/jaredrhod/ai-marketing-skills, following that repo's own setup, which places the files in their vault, as a Claude skill, or both. Then give them the series that makes those files worth having: **The AI Marketing Machine**, https://youtube.com/playlist?list=PLdNHCeiXnovo . Frame the pair honestly: the files teach their AGENT the playbook, the series teaches THEM what to point it at.
-
-**If no:** "No problem, it is free and it is there whenever you want it." Move on. Ask once, never twice.
-
-**Why it happens HERE and not at the end:** the launcher test below opens a NEW session in their home folder, and that new window becomes the one they keep. Anything you ask after it is addressed to a window they have already moved on from. Every decision and every install has to land before that handoff.
 
 Then **make the launchers**, so they never have to remember any of this. Shortcuts on their Desktop, named with THEIR agent's name (skip any mode whose pieces they did not install):
 
 1. **`Chat with <name>`** opens a typed Claude Code session in the home folder, terminal only. (macOS: a `.command` file containing `#!/bin/bash`, then the PATH export below, then `cd "<home folder>" && claude`. Windows: a `.bat` with `cd /d "<home folder>"` then `claude`.)
-2. **`Talk to <name>`** starts the voice and the face. (Runs `fullstack-agent/start.sh voice`, or `start.bat voice` on Windows.)
-3. **`<name> barehands`** starts the voice and the hands board, no face; the board IS the screen in this mode. (Runs `fullstack-agent/start.sh hands`, or `start.bat hands`.)
-4. **`Update <name>`** (macOS only) pulls the newest version of every installed piece, showing what changed before applying it. (A `.command` with the PATH export, then `cd "<home folder>/fullstack-agent" && ./update.sh`.) On Windows, skip the Update shortcut; tell them to open a chat and say "update everything and tell me what changed" instead.
+2. **`Talk to <name>`** starts the voice and the face. (Runs `vyron-agent/start.sh voice`, or `start.bat voice` on Windows.)
+3. **`<name> barehands`** starts the voice and the hands board, no face; the board IS the screen in this mode. (Runs `vyron-agent/start.sh hands`, or `start.bat hands`.)
+4. **`Update <name>`** (macOS only) pulls the newest version of every installed piece, showing what changed before applying it. (A `.command` with the PATH export, then `cd "<home folder>/vyron-agent" && ./update.sh`.) On Windows, skip the Update shortcut; tell them to open a chat and say "update everything and tell me what changed" instead.
 
 **Every macOS `.command` MUST carry this line right after the shebang, before anything else runs:**
 
@@ -147,8 +141,8 @@ Then say the closing pieces, warmly and briefly, WHILE THEY ARE STILL IN THIS SE
 - **And say this part in your own words, because it matters most:** "If anything ever breaks, acts weird, or confuses you, or you want to change how something works: ask ME. Open the chat and tell me what is wrong, and I will fix it for you. You never need to search the internet or read a manual. Fixing this is part of my job." Most people do not know their agent can do this. Make sure this person leaves knowing.
 - **Updating, and tell them this plainly:** on macOS, double-click `Update <name>` for the newest version of everything; it shows what changed, then applies it, and it never touches their files. On Windows, say "update everything and tell me what changed" in any chat session — the agent does the same job.
 - **Where the knobs live:** each piece's config file sits in its own folder, and each piece's README explains its own tricks (the board's Space-key flythrough, the gesture guide, the voice options).
-- **How to understand what they just installed:** point them at the **How To Build A Jarvis** playlist, https://youtube.com/playlist?list=PLPv0hMv8Uwt4 . Frame it honestly: they do not need it, because the install is done, but it walks through the whole system by hand, so it is the fastest way to understand what is under them and how to customize it. The rest of the free series is at https://youtube.com/@jaredrhod
-- **The room:** there is a free Discord with thousands of people running this exact stack, and it is the fastest place to get unstuck. https://discord.gg/YSdsqMv3V8 . Tell them to say hello when they get there.
+- **How to understand what they just installed:** point them at the **How To Build A VYRON** playlist,  . Frame it honestly: they do not need it, because the install is done, but it walks through the whole system by hand, so it is the fastest way to understand what is under them and how to customize it. The rest of the free series is at 
+- **The room:** there is a free Discord with thousands of people running this exact stack, and it is the fastest place to get unstuck.  . Tell them to say hello when they get there.
 
 **Last of all, the handoff: test every launcher WITH them right now by double-clicking it.** Never hand over an untested shortcut. This is deliberately the final act, because a working double-click opens their agent in a new window and that window is the one they keep. Once it says hello, your job is done.
 
