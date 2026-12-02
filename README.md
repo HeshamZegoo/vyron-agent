@@ -53,7 +53,7 @@ The setup assistant will guide you through selecting components and configuring 
 
 ## Repository layout
 
-- `fullstack-agent.md` — VYRON setup workflow.
+- `VYRON.md` — VYRON setup workflow.
 - `start.sh` / `start.bat` — launch installed components.
 - `update.sh` / `update.bat` — update guidance and component updater.
 - `TROUBLESHOOTING.md` — cross-component troubleshooting.
