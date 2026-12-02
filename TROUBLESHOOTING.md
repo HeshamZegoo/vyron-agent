@@ -18,7 +18,7 @@ Then the download step failed before Claude Code started, and the error is in yo
 
 ## Windows says "claude is not recognized," or the Claude Code install "isn't doing anything"
 
-Both are the same story. The Claude Code installer on Windows (the [start page](https://the Claude Code installation documentation) command) downloads about 330 MB and prints nothing while it does: no progress bar, just a blinking cursor, for a few minutes, longer on slow wifi. People close the window because it looks dead, and then nothing is installed, so the next paste says `claude` is not recognized. Paste the start page command again and leave the window alone until it prints "Installation complete!" and then "All set." Then come back here and paste the install command again. It is safe to re-run: it skips the download it already did.
+Both are the same story. The Claude Code installer on Windows may take several minutes and show limited progress. Let it finish before closing the terminal. People close the window because it looks dead, and then nothing is installed, so the next paste says `claude` is not recognized. Paste the start page command again and leave the window alone until it prints "Installation complete!" and then "All set." Then come back here and paste the install command again. It is safe to re-run: it skips the download it already did.
 
 ## The Mac says "xcrun: error: invalid active developer path"
 
@@ -53,7 +53,7 @@ Your agent's identity lives in the `CLAUDE.md` in your HOME folder (the folder c
 
 ## I moved my agent folder somewhere else
 
-Everything is wired with paths, so a move breaks the wires. Open Claude Code in the new location and say: "read vyron-agent/vyron-agent.md and re-run the wiring phase." Rewiring takes a minute and touches only the config paths.
+Everything is wired with paths, so a move breaks the wires. Open Claude Code in the new location and say: "read vyron-agent/VYRON.md and re-run the wiring phase." Rewiring takes a minute and touches only the config paths.
 
 ## Updates
 
