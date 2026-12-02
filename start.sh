@@ -1,5 +1,7 @@
 #!/bin/bash
-# fullstack-agent: give your AI a full stack — memory, voice, face, hands.
+# VYRON: your AI stack — memory, voice, face, and optional hands.
+# Copyright (C) 2026 VYRON. Developed by HeshamZegoo.
+# Original upstream copyright notices are retained below where required.
 # Copyright (C) 2026 Jared Rhodenizer
 #
 # This program is free software: you can redistribute it and/or modify
@@ -36,11 +38,11 @@ cleanup() {
   trap - EXIT INT TERM
   for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null; done
   echo
-  echo "agent stopped."
+  echo "VYRON stopped."
 }
 trap cleanup EXIT INT TERM
 
-echo "fullstack-agent: starting from $HOME_DIR"
+echo "VYRON: starting from $HOME_DIR"
 
 if [ -d "$HOME_DIR/ai-visualizer" ] && [ "$MODE" != "hands" ]; then
   (cd "$HOME_DIR/ai-visualizer" && exec python3 server.py) &
