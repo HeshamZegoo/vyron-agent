@@ -141,8 +141,8 @@ Then say the closing pieces, warmly and briefly, WHILE THEY ARE STILL IN THIS SE
 - **And say this part in your own words, because it matters most:** "If anything ever breaks, acts weird, or confuses you, or you want to change how something works: ask ME. Open the chat and tell me what is wrong, and I will fix it for you. You never need to search the internet or read a manual. Fixing this is part of my job." Most people do not know their agent can do this. Make sure this person leaves knowing.
 - **Updating, and tell them this plainly:** on macOS, double-click `Update <name>` for the newest version of everything; it shows what changed, then applies it, and it never touches their files. On Windows, say "update everything and tell me what changed" in any chat session — the agent does the same job.
 - **Where the knobs live:** each piece's config file sits in its own folder, and each piece's README explains its own tricks (the board's Space-key flythrough, the gesture guide, the voice options).
-- **How to understand what they just installed:** point them at the **How To Build A VYRON** playlist,  . Frame it honestly: they do not need it, because the install is done, but it walks through the whole system by hand, so it is the fastest way to understand what is under them and how to customize it. The rest of the free series is at 
-- **The room:** there is a free Discord with thousands of people running this exact stack, and it is the fastest place to get unstuck.  . Tell them to say hello when they get there.
+- **How to understand what they just installed:** point them to the README files in the installed component folders and the VYRON troubleshooting guide.
+- **Support:** use the documentation and issue tracker linked from the relevant component repositories.
 
 **Last of all, the handoff: test every launcher WITH them right now by double-clicking it.** Never hand over an untested shortcut. This is deliberately the final act, because a working double-click opens their agent in a new window and that window is the one they keep. Once it says hello, your job is done.
 
