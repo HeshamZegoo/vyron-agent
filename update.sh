@@ -1,5 +1,7 @@
 #!/bin/bash
-# fullstack-agent: give your AI a full stack — memory, voice, face, hands.
+# VYRON: your AI stack — memory, voice, face, and optional hands.
+# Copyright (C) 2026 VYRON. Developed by HeshamZegoo.
+# Original upstream copyright notices are retained below where required.
 # Copyright (C) 2026 Jared Rhodenizer
 #
 # This program is free software: you can redistribute it and/or modify
@@ -28,7 +30,7 @@ HOME_DIR="$(dirname "$HERE")"
 # Everything runs from main() so the whole script is parsed before any of
 # it executes; updating this very file mid-run can then never garble it.
 main() {
-  for repo in fullstack-agent ai-memory-vault backtalk barehands ai-visualizer; do
+  for repo in vyron-agent ai-memory-vault backtalk barehands ai-visualizer; do
     CFG=""
     case "$repo" in
       backtalk) CFG="backtalk.json" ;;
@@ -40,7 +42,12 @@ main() {
       echo "== $repo (wiring to updates)"
       [ -n "$CFG" ] && [ -f "$HOME_DIR/$repo/$CFG" ] && cp "$HOME_DIR/$repo/$CFG" "$HOME_DIR/$repo/$CFG.mine"
       git -C "$HOME_DIR/$repo" init -q -b main
-      git -C "$HOME_DIR/$repo" remote add origin "https://github.com/jaredrhod/$repo"
+      if [ "$repo" = "vyron-agent" ]; then
+        REMOTE="https://github.com/HeshamZegoo/vyron-agent"
+      else
+        REMOTE="https://github.com/jaredrhod/$repo"
+      fi
+      git -C "$HOME_DIR/$repo" remote add origin "$REMOTE"
       git -C "$HOME_DIR/$repo" fetch -q origin
       git -C "$HOME_DIR/$repo" reset -q --hard origin/main
       git -C "$HOME_DIR/$repo" branch -q --set-upstream-to=origin/main main
@@ -63,7 +70,7 @@ main() {
       mv "$HOME_DIR/$repo/$CFG.mine" "$HOME_DIR/$repo/$CFG"
     fi
   done
-  echo "update complete."
+  echo "VYRON update complete."
   if ! ls "$HOME/Desktop/Update "*.command >/dev/null 2>&1; then
     echo "Tip: want a desktop Update icon that does this on a double-click? Open your agent and ask for one."
   fi
