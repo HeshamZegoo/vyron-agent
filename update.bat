@@ -1,5 +1,7 @@
 @echo off
-rem fullstack-agent -- updating has moved. This script does nothing now.
+rem vyron-agent -- updating has moved. This script does nothing now.
+rem Copyright (C) 2026 VYRON. Developed by HeshamZegoo.
+rem Original upstream copyright notices are retained below where required.
 rem Copyright (C) 2026 Jared Rhodenizer
 rem SPDX-License-Identifier: AGPL-3.0-or-later
 rem
@@ -30,7 +32,7 @@ rem
 rem If this folder has no .git yet because it arrived as a zip, an agent
 rem can wire it up once, keeping your config files:
 rem   git init -b main
-rem   git remote add origin https://github.com/jaredrhod/fullstack-agent
+rem   git remote add origin https://github.com/jaredrhod/vyron-agent
 rem   git fetch origin
 rem   git reset --hard origin/main
 
